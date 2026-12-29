@@ -90,8 +90,7 @@ h2{font:clamp(40px,10vw,60px)/1.05 "Cormorant Garamond",Georgia,serif;font-weigh
     <div class="eyebrow">With the blessings of Lord Ganesha</div>
     <h1>Anchal</h1><div class="amp">&amp;</div><h1>Saurabh</h1>
     <p>Together with our families,<br>we invite you to celebrate our wedding.</p>
-    <button class="gold-btn" id="openInvitationBtn" type="button"
-      onclick="document.getElementById('cover').classList.add('closed');">
+    <button class="gold-btn" id="openInvitationBtn" type="button">
       OPEN INVITATION ✧
     </button>
   </div>
@@ -178,6 +177,15 @@ h2{font:clamp(40px,10vw,60px)/1.05 "Cormorant Garamond",Georgia,serif;font-weigh
   <p>YOUR PRESENCE WILL MAKE OUR DAY MORE SPECIAL</p>
 </footer>
 
+
+<audio id="weddingMusic" src="./ganesh-vandana.mp3" preload="auto" loop></audio>
+<button id="musicToggle" type="button" aria-label="Play wedding music"
+  style="position:fixed;right:16px;bottom:16px;z-index:1001;border:1px solid #d8b76a;
+  background:#321b46;color:#f7e7b1;border-radius:999px;padding:12px 16px;
+  font:600 13px Georgia,serif;box-shadow:0 4px 18px #0003;">
+  ♫ Play Ganesh Vandana
+</button>
+
 <script>
 function openInvitation(){
   const cover = document.getElementById('cover');
@@ -185,10 +193,27 @@ function openInvitation(){
     cover.classList.add('closed');
     window.setTimeout(() => { cover.style.display = 'none'; }, 850);
   }
+  const music = document.getElementById('weddingMusic');
+  if (music) {
+    music.play().then(() => {
+      const toggle = document.getElementById('musicToggle');
+      if (toggle) toggle.textContent = 'Ⅱ Pause Music';
+    }).catch(() => {});
+  }
 }
 document.addEventListener('DOMContentLoaded', () => {
   const button = document.getElementById('openInvitationBtn');
   if (button) button.addEventListener('click', openInvitation);
+  const music = document.getElementById('weddingMusic');
+  const toggle = document.getElementById('musicToggle');
+  if (toggle && music) toggle.addEventListener('click', () => {
+    if (music.paused) {
+      music.play().then(() => { toggle.textContent = 'Ⅱ Pause Music'; }).catch(() => {});
+    } else {
+      music.pause();
+      toggle.textContent = '♫ Play Ganesh Vandana';
+    }
+  });
 });
 const weddingDate = new Date('2027-03-10T00:00:00+05:30').getTime();
 function updateCountdown(){
