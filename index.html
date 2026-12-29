@@ -185,35 +185,52 @@ h2{font:clamp(40px,10vw,60px)/1.05 "Cormorant Garamond",Georgia,serif;font-weigh
 ♫ Play Ganesh Vandana
 </button>
 
-<script>document.addEventListener('DOMContentLoaded', () => {
-  const music = document.getElementById('weddingMusic');
-  const toggle = document.getElementById('musicToggle');
-
-  toggle.addEventListener('click', () => {
-    if (music.paused) {
-      music.play();
-      toggle.textContent = 'Ⅱ Pause Music';
-    } else {
-      music.pause();
-      toggle.textContent = '♫ Play Ganesh Vandana';
-    }
-  });
-});
-function openInvitation(){
+<script>
+function openInvitation() {
   const cover = document.getElementById('cover');
   if (cover) {
     cover.classList.add('closed');
-    window.setTimeout(() => { cover.style.display = 'none'; }, 850);
+    setTimeout(() => {
+      cover.style.display = 'none';
+    }, 850);
   }
-  
+
+  const music = document.getElementById('weddingMusic');
+  const toggle = document.getElementById('musicToggle');
+
+  if (music) {
+    music.play().then(() => {
+      if (toggle) toggle.textContent = 'Ⅱ Pause Music';
+    }).catch(() => {});
+  }
 }
+
 document.addEventListener('DOMContentLoaded', () => {
-  const button = document.getElementById('openInvitationBtn');
-  if (button) button.addEventListener('click', openInvitation);
-  
+  const openButton = document.getElementById('openInvitationBtn');
+  const music = document.getElementById('weddingMusic');
+  const toggle = document.getElementById('musicToggle');
+
+  if (openButton) {
+    openButton.addEventListener('click', openInvitation);
+  }
+
+  if (toggle && music) {
+    toggle.addEventListener('click', () => {
+      if (music.paused) {
+        music.play().then(() => {
+          toggle.textContent = 'Ⅱ Pause Music';
+        }).catch(() => {});
+      } else {
+        music.pause();
+        toggle.textContent = '♪ Play Ganesh Vandana';
+      }
+    });
+  }
 });
+
 const weddingDate = new Date('2027-03-10T00:00:00+05:30').getTime();
-function updateCountdown(){
+
+function updateCountdown() {
   const remaining = Math.max(0, weddingDate - Date.now());
   const values = [
     Math.floor(remaining / 86400000),
@@ -221,11 +238,15 @@ function updateCountdown(){
     Math.floor(remaining / 60000) % 60,
     Math.floor(remaining / 1000) % 60
   ];
-  ['days','hours','minutes','seconds'].forEach((id,i)=>{
-    document.getElementById(id).textContent = String(values[i]).padStart(2,'0');
+
+  ['days', 'hours', 'minutes', 'seconds'].forEach((id, i) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = String(values[i]).padStart(2, '0');
   });
 }
-updateCountdown(); setInterval(updateCountdown,1000);
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 </script>
 </body>
 </html>
